@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Asoma · Videollamadas gratis desde tu ordenador</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="Pasas un link y entran desde el navegador, sin instalar nada. Hasta cuatro personas, gratis y de código abierto. El servidor es tu ordenador." />
+    <meta name="theme-color" content="#0b0b0c" />
+    <meta property="og:title" content="Asoma" />
+    <meta property="og:description" content="Videollamadas gratis y de código abierto. Pasas el link y se asoman." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="img/portada.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="icono.svg" type="image/svg+xml" />
+    <link rel="preload" href="geist.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="estilo.css" />
+    <script src="web.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#contenido">Ir al contenido</a>
+
+    <!-- El personaje, para repetirlo -->
+    <svg width="0" height="0" class="defs" aria-hidden="true">
+      <symbol id="i-git" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85V21c0 .27.18.58.69.48A10 10 0 0 0 12 2Z" /></symbol>
+    </svg>
+
+    <header class="nav">
+      <a class="logo" href="#" aria-label="Asoma, al principio"><img src="icono.svg" alt="" width="30" height="30" />Asoma</a>
+      <nav aria-label="Secciones">
+        <a href="#pantalla">Qué hace</a>
+        <a href="#dentro">Por dentro</a>
+        <a href="#codigo">Código</a>
+      </nav>
+      <a class="btn small" href="https://github.com/luisDanielRoviraContreras/asoma"><svg class="i"><use href="#i-git" /></svg>GitHub</a>
+    </header>
+
+    <main id="contenido">
+      <!-- La portada es el icono de la app: un personaje que se asoma por encima de lo verde -->
+      <section class="hero">
+        <div class="say">
+          <h1>Pasas el link.<br />Se asoman.</h1>
+          <p>Videollamadas para hasta cuatro. Quien invitas entra desde el navegador, sin instalar nada. El servidor es tu ordenador, así que es gratis de verdad.</p>
+          <div class="acts">
+            <a class="btn main" data-get href="https://github.com/luisDanielRoviraContreras/asoma/releases/latest">Descargar Asoma</a>
+            <a class="btn" href="https://github.com/luisDanielRoviraContreras/asoma">Ver el código</a>
+          </div>
+        </div>
+        <div class="crowd" aria-hidden="true">
+          <button class="one up" data-who="nico" tabindex="-1"><svg viewBox="0 0 300 300"><path class="body" d="M35 300V145a115 115 0 0 1 230 0V300Z" fill="#fff" /><g class="eyes"><rect x="86" y="118" width="30" height="54" rx="15" /><rect x="184" y="118" width="30" height="54" rx="15" /></g><path d="M29 145a121 121 0 0 1 242 0" fill="none" stroke="#3fe08a" stroke-width="17" /><rect x="14" y="108" width="42" height="80" rx="21" fill="#3fe08a" /><rect x="244" y="108" width="42" height="80" rx="21" fill="#3fe08a" /></svg><span>Tú</span></button>
+          <button class="one" data-who="ana" tabindex="-1"><svg viewBox="0 0 300 300"><path d="M150 40 162 14" stroke="#8d8d97" stroke-width="11" /><circle cx="164" cy="14" r="14" fill="#3fe08a" /><path class="body" d="M35 300V145a115 115 0 0 1 230 0V300Z" fill="#8d8d97" /><g class="eyes"><rect x="86" y="118" width="30" height="54" rx="15" /><rect x="184" y="118" width="30" height="54" rx="15" /></g></svg><span>Ana</span></button>
+          <button class="one" data-who="eva" tabindex="-1"><svg viewBox="0 0 300 300"><path class="body" d="M35 300V145a115 115 0 0 1 230 0V300Z" fill="#3fe08a" /><g class="eyes"><rect x="88" y="122" width="28" height="48" rx="14" /><rect x="184" y="122" width="28" height="48" rx="14" /></g><g fill="none" stroke="#0b0b0c" stroke-width="9"><circle cx="102" cy="146" r="41" /><circle cx="198" cy="146" r="41" /></g></svg><span>Eva</span></button>
+          <button class="one" data-who="sam" tabindex="-1"><svg viewBox="0 0 330 300"><path class="body" d="M35 300V145a115 115 0 0 1 230 0V300Z" fill="#fff" /><g class="eyes"><rect x="86" y="126" width="30" height="54" rx="15" /><rect x="184" y="126" width="30" height="54" rx="15" /></g><path d="M44 96a117 117 0 0 1 212 0Z" fill="#46464f" /><rect x="168" y="86" width="152" height="18" rx="9" fill="#46464f" /></svg><span>Sam</span></button>
+        </div>
+        <div class="floor">
+          <div class="link">
+            <code>/r/dcp-kzzb-rbk</code>
+            <button class="btn dark" data-pass>Pasar el link</button>
+          </div>
+          <p class="count" aria-live="polite"><b data-count>1</b> de 4 en la llamada</p>
+        </div>
+      </section>
+
+      <section class="show wide">
+        <figure class="shot"><img src="img/cuatro.webp" width="2880" height="1800" alt="Asoma con cuatro personas en la llamada, cada una en un cuadro" /></figure>
+      </section>
+
+      <section class="show split way">
+        <ol class="steps">
+          <li><h2>Creas la llamada</h2><p>Abres la app, pones tu nombre y sale un link.</p></li>
+          <li><h2>Lo pasas</h2><p>Lo abren en el ordenador o en el móvil. Sin cuenta y sin instalar.</p></li>
+          <li><h2>Les abres</h2><p>Ves quién llama a la puerta y decides quién entra.</p></li>
+        </ol>
+        <div class="stand"><img src="img/puerta-movil.webp" width="780" height="1688" loading="lazy" alt="En el móvil, la puerta de la llamada: pones tu nombre y entras" /></div>
+      </section>
+
+      <section class="show" id="pantalla">
+        <div class="head">
+          <h2>Tu pantalla, para leerla</h2>
+          <p>Nunca baja de HD. Si la conexión aprieta, pierde fluidez antes que nitidez, y tu cámara le deja el sitio.</p>
+        </div>
+        <figure class="shot"><img src="img/pantalla.webp" width="2880" height="1800" loading="lazy" alt="Una persona comparte un cartel y otra rodea el título con un trazo" /></figure>
+        <ul class="facts">
+          <li><b>Hasta 4K.</b> O 1080p, o 720p. Tú eliges.</li>
+          <li><b>Dibujan encima.</b> Cada quien con su color, y se borra solo.</li>
+          <li><b>Con el sonido.</b> En el Mac, sin que se cuelen las voces de la llamada.</li>
+          <li><b>Pueden manejarla.</b> Si les dejas. Mueves el ratón y vuelves a mandar tú.</li>
+        </ul>
+      </section>
+
+      <section class="show split">
+        <div class="head">
+          <h2>Tu gente, a un lado de la pantalla</h2>
+          <p>Cada compañero es una burbuja sobre lo que estés haciendo. Doble clic y le llamas. Si tiene la sala abierta, entras sin llamar.</p>
+          <ul class="states">
+            <li><i class="dot on"></i>Está</li>
+            <li><i class="dot idle"></i>Lleva un rato sin tocar nada</li>
+            <li><i class="dot busy"></i>No molestar, y no suena</li>
+            <li><i class="dot room"></i>Está en su sala, puedes entrar</li>
+          </ul>
+        </div>
+        <div class="desk" data-desk>
+          <p>Arrástralas</p>
+          <button class="bub" data-who="ana" data-say="Ana está" aria-label="Ana, está"><svg viewBox="0 0 300 300"><path d="M35 300V145a115 115 0 0 1 230 0V300Z" fill="#8d8d97" /><g class="eyes"><rect x="86" y="118" width="30" height="54" rx="15" /><rect x="184" y="118" width="30" height="54" rx="15" /></g></svg><i class="dot on"></i></button>
+          <button class="bub inroom" data-who="eva" data-say="Eva está en su sala" aria-label="Eva, en su sala"><svg viewBox="0 0 300 300"><path d="M35 300V145a115 115 0 0 1 230 0V300Z" fill="#3fe08a" /><g class="eyes"><rect x="88" y="122" width="28" height="48" rx="14" /><rect x="184" y="122" width="28" height="48" rx="14" /></g><g fill="none" stroke="#0b0b0c" stroke-width="9"><circle cx="102" cy="146" r="41" /><circle cx="198" cy="146" r="41" /></g></svg><i class="dot on"></i></button>
+          <button class="bub" data-who="sam" data-say="Sam lleva un rato fuera" aria-label="Sam, lleva un rato sin tocar nada"><svg viewBox="0 0 300 300"><path d="M35 300V145a115 115 0 0 1 230 0V300Z" fill="#fff" /><g class="eyes"><rect x="86" y="126" width="30" height="54" rx="15" /><rect x="184" y="126" width="30" height="54" rx="15" /></g><path d="M44 96a117 117 0 0 1 212 0Z" fill="#46464f" /></svg><i class="dot idle"></i></button>
+          <output class="tip" hidden></output>
+        </div>
+      </section>
+
+      <section class="show">
+        <figure class="shot"><img src="img/chat.webp" width="2880" height="1800" loading="lazy" alt="Una llamada entre dos personas con el chat abierto a la derecha" /></figure>
+        <dl class="more">
+          <div><dt>Archivos sin tope</dt><dd>Van directos de un ordenador a otro. Un vídeo pesado puede salir en versión ligera.</dd></div>
+          <div><dt>Ver un vídeo a la vez</dt><dd>Cada quien a su calidad. Quien quiera lo para, y se para para todos.</dd></div>
+          <div><dt>Notas que se escriben solas <em>Mac</em></dt><dd>Resumen y pendientes al colgar, hechos por tu Mac. Nada sale de él. Pide macOS 26.</dd></div>
+          <div><dt>Tu móvil en la llamada <em>Mac</em></dt><dd>Enseñas la pantalla de tu iPhone o tu Android por el mismo wifi.</dd></div>
+          <div><dt>Sin teclado ni perro</dt><dd>El ruido se queda en tu lado. Se apaga si vas a tocar música.</dd></div>
+          <div><dt>Grabar</dt><dd>Un vídeo a 1080p en tu carpeta de Descargas. Los demás ven que grabas.</dd></div>
+        </dl>
+      </section>
+
+      <section class="show split" id="dentro">
+        <div class="head">
+          <h2>No hay nadie en medio</h2>
+          <p>El vídeo, la voz y los archivos van directos de una persona a otra, cifrados. Por el link solo pasan la página, el chat y los avisos.</p>
+          <div class="pick" role="group" aria-label="Personas en la llamada">
+            <button aria-pressed="false" data-n="2">2</button><button aria-pressed="false" data-n="3">3</button><button aria-pressed="true" data-n="4">4</button>
+            <span>personas</span>
+          </div>
+          <p class="cost" aria-live="polite">Cada una sube <b data-up>18 Mb/s</b> como mucho, a 1080p. Si tu conexión no da, baja sola.</p>
+        </div>
+        <svg class="mesh" viewBox="0 0 560 520" role="img" aria-label="Cada persona conectada con todas las demás, sin servidor en el centro"></svg>
+      </section>
+
+      <section class="open" id="codigo">
+        <div class="inner">
+          <h2>Es tuyo.<br />Ábrelo.</h2>
+          <p>Todo el código está en GitHub, también el de esta página. Rust y Vue, con licencia GPL&nbsp;3. Sin cuentas, sin anuncios y sin datos de nadie.</p>
+          <div class="term">
+            <pre><code>git clone https://github.com/luisDanielRoviraContreras/asoma
+cd asoma
+pnpm install
+pnpm dev</code></pre>
+            <button class="btn dark small" data-copy>Copiar</button>
+          </div>
+          <a class="btn dark" href="https://github.com/luisDanielRoviraContreras/asoma"><svg class="i"><use href="#i-git" /></svg>Abrir en GitHub</a>
+        </div>
+      </section>
+
+      <section class="show fair">
+        <h2>Lo que conviene saber</h2>
+        <dl>
+          <div><dt>Dura lo que dure tu app</dt><dd>Si quien la creó cierra Asoma o duerme el ordenador, la llamada se acaba para todos.</dd></div>
+          <div><dt>Cuatro, y ya</dt><dd>Cada persona manda su imagen a todas las demás. Con más, tu conexión no daría para todas.</dd></div>
+          <div><dt>Tu sistema desconfiará</dt><dd>La app no está firmada. En Mac: Ajustes, Privacidad y seguridad, «Abrir igualmente». En Windows: «Más información».</dd></div>
+          <div><dt>El link lo da Cloudflare</dt><dd>Gratis y sin cuenta, y algún día puede tardar. Con un dominio tuyo, es siempre el mismo.</dd></div>
+        </dl>
+      </section>
+    </main>
+
+    <footer>
+      <div class="end">
+        <a class="btn main" data-get href="https://github.com/luisDanielRoviraContreras/asoma/releases/latest">Descargar Asoma</a>
+        <p>Mac y Windows. Quien invitas no descarga nada.</p>
+      </div>
+      <div class="word" aria-hidden="true">
+        <span class="peek"><svg viewBox="0 0 300 300"><path d="M35 300V145a115 115 0 0 1 230 0V300Z" fill="#fff" /><g class="eyes"><rect x="86" y="118" width="30" height="54" rx="15" /><rect x="184" y="118" width="30" height="54" rx="15" /></g></svg></span>
+        <b>Asoma</b>
+      </div>
+    </footer>
+  </body>
+</html>

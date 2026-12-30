@@ -1,0 +1,251 @@
+:root {
+  color-scheme: dark;
+  --bg: #0b0b0c;
+  --s1: #151517;
+  --s2: #212125;
+  --s3: #2d2d33;
+  --line: rgb(255 255 255 / 0.1);
+  --ink: #fff;
+  --ink2: rgb(255 255 255 / 0.68);
+  --ink3: rgb(255 255 255 / 0.5);
+  /* Verde solo para lo que está vivo; rojo solo para lo que está cortado. */
+  --live: #3fe08a;
+  --stop: #ff5a50;
+  --ease: cubic-bezier(0.22, 0.9, 0.24, 1);
+  /* Con un rebote pequeño: para lo que aparece encima de lo demás. */
+  --spring: cubic-bezier(0.34, 1.3, 0.44, 1);
+  --round: 1;
+  --edge: 10px;
+  font: 400 15px/1.45 'Geist Variable', system-ui, sans-serif;
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Esquinas continuas donde el navegador sabe dibujarlas. */
+@supports (corner-shape: squircle) {
+  :root {
+    --round: 1.45;
+  }
+  .sq {
+    corner-shape: squircle;
+  }
+}
+
+*,
+::before,
+::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Con ratón, el Mac y Windows dejan las barras siempre a la vista: que no se coman la pantalla. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--s3) transparent;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  overflow: hidden;
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  border: 0;
+  background: none;
+  outline: 0;
+}
+
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1,
+h2 {
+  font-weight: 620;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 50px;
+  padding: 0 20px;
+  border-radius: calc(16px * var(--round));
+  background: var(--s2);
+  font-weight: 560;
+  white-space: nowrap;
+  transition:
+    background 0.16s,
+    color 0.16s,
+    opacity 0.16s,
+    scale 0.2s var(--ease);
+}
+.btn:active:not(:disabled) {
+  scale: 0.98;
+}
+.btn.main {
+  background: var(--ink);
+  color: var(--bg);
+}
+.btn.stop {
+  background: var(--stop);
+  color: #1c0402;
+}
+.btn.bare {
+  background: none;
+  color: var(--ink2);
+}
+.btn:disabled {
+  opacity: 0.45;
+}
+
+.field {
+  width: 100%;
+  min-height: 50px;
+  padding: 0 16px;
+  border-radius: calc(16px * var(--round));
+  background: var(--s2);
+  box-shadow: inset 0 0 0 1px transparent;
+  /* 16 px: con menos, el iPhone hace zoom al escribir. */
+  font-size: 16px;
+  user-select: text;
+  -webkit-user-select: text;
+  transition: box-shadow 0.16s;
+}
+.field::placeholder {
+  color: var(--ink3);
+}
+.field:focus {
+  outline: 0;
+  box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.62);
+}
+
+/* Solo para quien usa un lector de pantalla. */
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0 !important;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Lo que flota encima de la llamada. */
+.float {
+  background: #1f1f23;
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.09),
+    inset 0 1px rgb(255 255 255 / 0.07),
+    0 18px 44px -14px rgb(0 0 0 / 0.75),
+    0 2px 8px rgb(0 0 0 / 0.3);
+}
+
+/* Una pregunta que para lo demás. */
+.ask {
+  margin: auto;
+  width: min(400px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 24px;
+  border: 0;
+  border-radius: calc(26px * var(--round));
+  background: #1b1b1e;
+  color: var(--ink);
+  box-shadow: 0 30px 80px rgb(0 0 0 / 0.6);
+}
+.ask::backdrop {
+  background: rgb(0 0 0 / 0.6);
+}
+.ask h2 {
+  font-size: 21px;
+}
+.ask h2 + p {
+  margin: 8px 0 20px;
+  color: var(--ink2);
+  text-wrap: pretty;
+}
+.ask .do {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+.spin {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  opacity: 0.75;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  to {
+    rotate: 1turn;
+  }
+}
+
+@media (hover: hover) {
+  .btn:hover:not(:disabled) {
+    background: var(--s3);
+  }
+  .btn.main:hover:not(:disabled) {
+    background: #dedee2;
+  }
+  .btn.stop:hover:not(:disabled) {
+    background: #ff7a72;
+  }
+  .btn.bare:hover:not(:disabled) {
+    background: none;
+    color: var(--ink);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+  .spin {
+    animation-duration: 1.6s !important;
+  }
+}

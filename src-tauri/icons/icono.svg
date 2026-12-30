@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-100 -100 1024 1024">
+  <clipPath id="forma"><rect width="824" height="824" rx="186" /></clipPath>
+  <g clip-path="url(#forma)">
+    <path fill="#0b0b0c" d="M0 0H824V560H0Z" />
+    <path fill="#fff" d="M192 560V420a220 220 0 0 1 440 0V560Z" />
+    <rect x="306" y="372" width="60" height="104" rx="30" fill="#0b0b0c" />
+    <rect x="458" y="372" width="60" height="104" rx="30" fill="#0b0b0c" />
+    <path fill="#3fe08a" d="M0 552H824V824H0Z" />
+  </g>
+</svg>

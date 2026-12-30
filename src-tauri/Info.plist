@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleDevelopmentRegion</key>
+  <string>es</string>
+  <key>NSCameraUsageDescription</key>
+  <string>Para que te vean en la llamada.</string>
+  <key>NSMicrophoneUsageDescription</key>
+  <string>Para que te oigan en la llamada.</string>
+  <key>NSAudioCaptureUsageDescription</key>
+  <string>Para que oigan el sonido de tu ordenador cuando compartes la pantalla.</string>
+  <key>NSLocalNetworkUsageDescription</key>
+  <string>Para conectar directo con quien esté en tu misma red, para que el router deje pasar la llamada y para enseñar tu móvil.</string>
+  <key>NSBonjourServices</key>
+  <array>
+    <string>_airplay._tcp</string>
+    <string>_raop._tcp</string>
+    <string>_adb-tls-pairing._tcp</string>
+    <string>_adb-tls-connect._tcp</string>
+  </array>
+</dict>
+</plist>

@@ -1,0 +1,68 @@
+[package]
+name = "videollamadas"
+version = "0.1.0"
+license = "GPL-3.0-only"
+description = "Videollamadas gratis, hasta cuatro personas"
+edition = "2024"
+rust-version = "1.93"
+
+[lib]
+name = "videollamadas_lib"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["macos-private-api", "protocol-asset"] }
+tauri-plugin-autostart = "2"
+tauri-plugin-clipboard-manager = "2"
+tauri-plugin-opener = "2"
+tauri-plugin-single-instance = "2"
+# Con el TLS del sistema, como lo demás.
+tauri-plugin-updater = { version = "2", default-features = false, features = ["native-tls", "zip"] }
+async-trait = "0.1"
+axum = { version = "0.8", features = ["ws"] }
+futures-util = { version = "0.3", default-features = false, features = ["sink"] }
+igd-next = { version = "0.18", features = ["aio_tokio"] }
+# El llavero del Mac y el Administrador de credenciales de Windows.
+keyring = "4.2"
+log = "0.4"
+rand = "0.9"
+# TLS del sistema: ni OpenSSL ni compilar C para Windows.
+reqwest = { version = "0.13", default-features = false, features = ["native-tls", "json"] }
+rust-embed = "8"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# Tope: 1.55 pide Rust 1.95.
+tokio = { version = ">=1.40, <1.55", features = ["io-util", "macros", "net", "process", "rt-multi-thread", "sync", "time"] }
+# Los compañeros se conectan con esto. La misma que ya trae axum.
+tokio-tungstenite = { version = "0.29", features = ["native-tls"] }
+tower-http = { version = "0.6", features = ["compression-gzip", "fs"] }
+turn = "0.17"
+webrtc-util = "0.17"
+tauri-plugin-global-shortcut = "2"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Graphics_Dwm", "Win32_Graphics_Gdi", "Win32_Security", "Win32_System_JobObjects", "Win32_System_SystemInformation", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_WindowsAndMessaging"] }
+
+# El marco sobre la ventana que se comparte y el sonido del ordenador. Son de la misma familia que los que ya usa Tauri.
+[target.'cfg(target_os = "macos")'.dependencies]
+block2 = "0.6"
+libc = "0.2"
+objc2 = "0.6"
+objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "NSAccessibilityConstants", "NSAccessibilityProtocols", "NSAttributedString", "NSBezierPath", "NSColor", "NSEvent", "NSFont", "NSFontDescriptor", "NSGraphics", "NSPanel", "NSResponder", "NSScreen", "NSStringDrawing", "NSTrackingArea", "NSView", "NSWindow", "objc2-core-foundation", "objc2-core-graphics", "objc2-quartz-core"] }
+objc2-core-audio = { version = "0.3", default-features = false, features = ["std", "AudioHardware", "objc2", "objc2-core-audio-types", "objc2-foundation"] }
+objc2-core-audio-types = { version = "0.3", default-features = false, features = ["std", "CoreAudioBaseTypes", "objc2"] }
+objc2-core-foundation = { version = "0.3", default-features = false, features = ["std", "CFArray", "CFCGTypes", "CFDictionary", "CFNumber", "CFString"] }
+objc2-core-graphics = { version = "0.3", default-features = false, features = ["std", "CGColor", "CGEvent", "CGEventTypes", "CGGeometry", "CGPath", "CGRemoteOperation", "CGWindow"] }
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "block2", "NSArray", "NSAttributedString", "NSDate", "NSDictionary", "NSGeometry", "NSRunLoop", "NSString", "NSTimer", "NSUUID", "NSValue"] }
+qrcodegen = "1.8"
+objc2-quartz-core = { version = "0.3", default-features = false, features = ["std", "CALayer", "CAShapeLayer", "CATextLayer", "CATransaction", "objc2-core-foundation", "objc2-core-graphics"] }
+
+[dev-dependencies]
+tokio = { version = "*", features = ["test-util"] }
+
+[profile.release]
+codegen-units = 1
+lto = "thin"
+strip = true

@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "burbujas",
+  "description": "Las burbujas de los compañeros solo escuchan cómo están",
+  "windows": ["burbujas"],
+  "permissions": ["core:event:allow-listen", "core:event:allow-unlisten"]
+}

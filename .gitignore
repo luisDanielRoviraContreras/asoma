@@ -1,0 +1,21 @@
+node_modules
+dist
+*.log
+.DS_Store
+.env
+.env.*
+!.env.example
+
+src-tauri/target
+src-tauri/gen
+src-tauri/binaries/*
+!src-tauri/binaries/.gitkeep
+capturas
+instaladores
+
+# Solo tuyo: tu identificador y la llave pública de tus versiones
+src-tauri/propio.json
+src-tauri/actualizar.pub
+*.key
+*.key.pub
+*.pem
